@@ -1,0 +1,31 @@
+# NODE
+node_modules/
+npm-debug.log*
+
+# ENV / SECRETS
+.env
+*.pem
+
+# PYTHON
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# DATA / IMAGES
+data/
+images/
+*.csv
+*.jpg
+*.png
+
+# TERRAFORM
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# OS
+.DS_Store
+
+# IDE
+.vscode/
