@@ -3,7 +3,7 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 5.0"  # FIXED: was =>4.0
+      version = "~> 5.0"
     }
   }
   backend "s3" {}
@@ -24,19 +24,23 @@ resource "aws_key_pair" "deployer" {
 }
 
 resource "aws_security_group" "server_sg" {
-  name = "rubiccon-sg"
+  name        = "rubiccon-sg"
+  description = "Allow SSH and HTTP"
+
   ingress {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
+
   ingress {
     from_port   = 80
     to_port     = 80
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
+
   egress {
     from_port   = 0
     to_port     = 0
@@ -62,12 +66,12 @@ resource "aws_iam_role_policy_attachment" "ecr" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
 }
 
-resource "aws_iam_instance_profile" "ec2-profile" {  # FIXED: was (
+resource "aws_iam_instance_profile" "ec2-profile" {
   name = "ec2-profile"
   role = aws_iam_role.ec2_role.name
 }
 
-resource "aws_instance" "server" {  # This name must match outputs.tf
+resource "aws_instance" "server" {
   ami                    = "ami-0c02fb55956c7d316" # Ubuntu 22.04 us-east-1
   instance_type          = "t2.micro"
   key_name               = aws_key_pair.deployer.key_name
